@@ -1,0 +1,6 @@
+# Compilados
+*.class
+out/
+
+# VS Code
+.vscode/
