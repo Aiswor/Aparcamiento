@@ -13,10 +13,12 @@ public class Aparcamiento {
 
         int[][] parking = new int[PLANTAS][PLAZAS];
         leerEstado(parking, s);
+        mostrarPlantas(parking);
 
         s.close();
     }
 
+    // Pide el estado de todas las plazas
     static void leerEstado(int[][] parking, Scanner s) {
         for (int planta = 0; planta < PLANTAS; planta++) {
             for (int plaza = 0; plaza < PLAZAS; plaza++) {
@@ -24,7 +26,8 @@ public class Aparcamiento {
             }
         }
     }
-    
+
+    // Pide una plaza y repite hasta que sea 0 o 1
     static int leerPlaza(Scanner s, int planta, int plaza) {
         while (true) {
             System.out.print("Planta " + (planta + 1) + ", plaza " + (plaza + 1) + " (0 = libre, 1 = ocupada): ");
@@ -37,6 +40,29 @@ public class Aparcamiento {
                 s.next(); // descarta lo que no es un número
             }
             System.out.println("  Valor no válido. Introduce 0 o 1.");
+        }
+    }
+
+    // Cuenta las plazas libres de una planta
+    static int contarLibres(int[] planta) {
+        int libres = 0;
+        for (int plaza : planta) {
+            if (plaza == LIBRE) {
+                libres++;
+            }
+        }
+        return libres;
+    }
+
+    // Muestra cada planta con sus plazas y cuántas libres tiene
+    static void mostrarPlantas(int[][] parking) {
+        System.out.println("\n=== Estado del aparcamiento ===");
+        for (int planta = 0; planta < PLANTAS; planta++) {
+            System.out.print("Planta " + (planta + 1) + ": ");
+            for (int plaza = 0; plaza < PLAZAS; plaza++) {
+                System.out.print(parking[planta][plaza] == LIBRE ? "[ ]" : "[X]");
+            }
+            System.out.println("  -> " + contarLibres(parking[planta]) + " plazas libres");
         }
     }
 }
