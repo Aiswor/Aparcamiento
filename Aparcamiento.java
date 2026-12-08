@@ -14,6 +14,7 @@ public class Aparcamiento {
         int[][] parking = new int[PLANTAS][PLAZAS];
         leerEstado(parking, s);
         mostrarPlantas(parking);
+        mostrarTotales(parking);
 
         s.close();
     }
@@ -64,5 +65,16 @@ public class Aparcamiento {
             }
             System.out.println("  -> " + contarLibres(parking[planta]) + " plazas libres");
         }
+    }
+
+    // Muestra el total de plazas libres y ocupadas de todo el aparcamiento
+    static void mostrarTotales(int[][] parking) {
+        int libres = 0;
+        for (int[] planta : parking) {
+            libres += contarLibres(planta);
+        }
+        int ocupadas = PLANTAS * PLAZAS - libres;
+        System.out.println("\nTotal libres: " + libres);
+        System.out.println("Total ocupadas: " + ocupadas);
     }
 }
