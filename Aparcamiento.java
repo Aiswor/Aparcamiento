@@ -15,6 +15,7 @@ public class Aparcamiento {
         leerEstado(parking, s);
         mostrarPlantas(parking);
         mostrarTotales(parking);
+        plantaConMasLibres(parking);
 
         s.close();
     }
@@ -76,5 +77,26 @@ public class Aparcamiento {
         int ocupadas = PLANTAS * PLAZAS - libres;
         System.out.println("\nTotal libres: " + libres);
         System.out.println("Total ocupadas: " + ocupadas);
+    }
+
+    // Indica la planta con más plazas libres
+    static void plantaConMasLibres(int[][] parking) {
+        int max = 0;
+        for (int[] planta : parking) {
+            max = Math.max(max, contarLibres(planta));
+        }
+
+        if (max == 0) {
+            System.out.println("\nEl aparcamiento está completo.");
+            return;
+        }
+
+        String plantas = "";
+        for (int planta = 0; planta < PLANTAS; planta++) {
+            if (contarLibres(parking[planta]) == max) {
+                plantas += (plantas.isEmpty() ? "" : ", ") + (planta + 1);
+            }
+        }
+        System.out.println("\nPlanta(s) con más plazas libres: " + plantas + " (" + max + " libres)");
     }
 }
