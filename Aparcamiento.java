@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class Aparcamiento {
 
     static final int PLANTAS = 3;
-    static final int PLAZAS = 5;
+    static final int PLAZAS = 4;
     static final int LIBRE = 0;
     static final int OCUPADA = 1;
 
